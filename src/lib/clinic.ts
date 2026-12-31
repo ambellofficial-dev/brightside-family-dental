@@ -21,6 +21,7 @@ export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
+  { label: "Reviews", href: "/#reviews" },
   { label: "Insurance & Pricing", href: "/insurance" },
   { label: "Contact", href: "/contact" },
 ];

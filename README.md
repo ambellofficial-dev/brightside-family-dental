@@ -5,13 +5,15 @@ A website and booking system for a fictional dental clinic in Austin, TX. Built 
 - **Patients** can read about services and prices, book an open time online, or send a message.
 - **Staff** can sign in to confirm, reschedule, complete or cancel appointments and handle messages.
 
+**Live site:** https://brightside-family-dental.vercel.app
+
 Built with Next.js 16, React 19, Tailwind CSS 4, Supabase (Postgres and sign-in) and Resend (email).
 
 ## How it works
 
 - **No double booking.** A unique index in Postgres decides who gets a slot, even if two people book at the same moment. Cancelling frees the time.
 - **Private patient details.** Row Level Security lets visitors add a booking or message but never read one. Only accounts marked as staff can.
-- **Austin time everywhere.** Slots are correct wherever the visitor or server is, including when the clocks change.
+- **Austin time everywhere.** Slots are correct wherever the visitor or server is, including when the clocks change. Sundays and major US holidays are closed.
 - **Spam limits.** A hidden field catches simple bots. The database accepts 3 submissions per email address a day and 20 an hour overall, for each form.
 
 ## Run it locally

@@ -17,7 +17,7 @@ beforeAll(async () => {
       $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
     grant usage on schema auth, public to anon, authenticated, service_role;
   `);
-  for (const file of ["0001_init.sql", "0002_spam_limits.sql"]) {
+  for (const file of ["0001_init.sql", "0002_spam_limits.sql", "0003_holidays.sql"]) {
     await db.exec(readFileSync(`supabase/migrations/${file}`, "utf8"));
   }
 }, 60_000);
@@ -67,8 +67,12 @@ it("allows only one active booking per slot, and frees it on cancel", async () =
 });
 
 it("agrees with the website about which times are slots", async () => {
-  // A whole week in winter, and the weeks when the clocks change.
-  for (const monday of ["2027-01-04", "2027-03-08", "2027-11-01"]) {
+  // A normal week, the weeks when the clocks change, then the weeks around each holiday.
+  for (const monday of [
+    "2027-01-04", "2027-03-08", "2027-11-01",
+    "2026-12-28", "2027-05-24", "2027-05-31", "2028-07-03",
+    "2027-09-06", "2027-09-13", "2027-11-15", "2027-11-22", "2028-12-25",
+  ]) {
     const { rows } = await db.query<{ slot: Date }>(
       `select slot from generate_series($1::timestamptz, $2::timestamptz, interval '15 minutes') slot
        where public.is_clinic_slot(slot) order by slot`,

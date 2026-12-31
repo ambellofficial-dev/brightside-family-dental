@@ -23,6 +23,13 @@ describe("clinic dates", () => {
     expect(label("2027-01-10")).toEqual([]);
   });
 
+  it("closes on major holidays only", () => {
+    const holidays = ["2027-01-01", "2027-05-31", "2028-07-04", "2027-09-06", "2027-11-25", "2028-12-25"];
+    for (const date of holidays) expect(clinicSlots(date), date).toEqual([]);
+    const open = ["2027-01-02", "2027-05-24", "2028-07-05", "2027-09-13", "2027-11-18", "2028-12-26"];
+    for (const date of open) expect(clinicSlots(date), date).not.toEqual([]);
+  });
+
   it("adds days across months and years", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
     expect(addDays("2027-03-01", -1)).toBe("2027-02-28");

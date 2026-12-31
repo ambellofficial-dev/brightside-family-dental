@@ -31,7 +31,7 @@ function NavLinks({
 
 export function DesktopNav({ items }: { items: NavItem[] }) {
   return (
-    <nav aria-label="Main" className="hidden lg:block">
+    <nav aria-label="Main" className="hidden xl:block">
       <ul className="flex items-center gap-1">
         <NavLinks items={items} linkClass="px-3 text-[15px]" />
       </ul>
@@ -63,7 +63,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
   }, [open]);
 
   return (
-    <div ref={root} className="lg:hidden">
+    <div ref={root} className="xl:hidden">
       <button
         ref={toggle}
         type="button"

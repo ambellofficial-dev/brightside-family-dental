@@ -58,10 +58,22 @@ export function clinicTime(isoDate: string, minutes: number): Date {
   return new Date(midnight + (minutes - offset) * 60_000);
 }
 
+/** New Year's Day, Memorial Day, July 4, Labor Day, Thanksgiving and Christmas. */
+function isHoliday(isoDate: string): boolean {
+  const monthDay = isoDate.slice(5);
+  if (["01-01", "07-04", "12-25"].includes(monthDay)) return true;
+  const day = weekday(isoDate);
+  return (
+    (day === 1 && monthDay >= "05-25" && monthDay <= "05-31") ||
+    (day === 1 && monthDay >= "09-01" && monthDay <= "09-07") ||
+    (day === 4 && monthDay >= "11-22" && monthDay <= "11-28")
+  );
+}
+
 /** Every slot start on a date. Empty when the clinic is closed. Mirrors is_clinic_slot() in SQL. */
 export function clinicSlots(isoDate: string): Date[] {
   const day = weekday(isoDate);
-  if (day === 0) return [];
+  if (day === 0 || isHoliday(isoDate)) return [];
   const [open, close] = day === 6 ? [9 * 60, 13 * 60] : [8 * 60, 17 * 60];
   const slots: Date[] = [];
   for (let minutes = open; minutes < close; minutes += SLOT_MINUTES) {

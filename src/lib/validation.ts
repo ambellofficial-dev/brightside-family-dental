@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { clinicToday, weekday } from "./dates";
+import { clinicSlots, clinicToday } from "./dates";
 import { serviceSlugs } from "./services";
 
 /** Shared by the contact form and the booking flow. */
@@ -33,8 +33,8 @@ export const contactSchema = z.object({
     .date("Choose a date.")
     .refine((date) => date >= clinicToday(), "Choose today or a later date.")
     .refine(
-      (date) => weekday(date) !== 0,
-      "We’re closed on Sundays. Choose another day.",
+      (date) => clinicSlots(date).length > 0,
+      "We’re closed on Sundays and major holidays. Choose another day.",
     ),
   message: z
     .string()
